@@ -1,4 +1,5 @@
 # SentriLog
+Main Project 2023-27
 
 SentriLog is a security-operations prototype using the selected stack:
 
