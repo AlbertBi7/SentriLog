@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>SentriLog Console</title>
+<meta name="claude:search" content="SentriLog console: a clickable offline security log monitoring prototype with a slim icon sidebar and a fixed top status bar. Four pages: dashboard with threat posture gauge, severity tiles and alert feed; threat investigation with masked log stream and score fusion; AI root cause report with verified claims; safety-gated threat response. Light and dark themes. Similar to a SIEM or SOC tool.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+<div class="shell">
+ <nav class="side" aria-label="Main navigation">
+  <div class="brand-row"><div class="brand-mark">S</div><div class="brand-name">SentriLog<span>SECURITY OPERATIONS</span></div></div>
+  <div class="nav-caption">WORKSPACE</div><div class="tabs" id="tabs"></div>
+  <div class="side-footer"><span class="side-status-dot"></span><span>Local monitoring console</span></div>
+ </nav>
+ <div class="body">
+  <header class="hd">
+   <div class="ctx"><div class="eyebrow">SENTRILOG / SECURITY OPERATIONS</div><h1 id="title"></h1></div>
+   <div class="top">
+    <span class="monitor-chip"><i class="dot"></i><span>DEMO STREAM</span></span>
+    <button class="mode" id="mode" title="Dry-run simulates actions. Live mode is a prototype control.">DRY-RUN</button>
+    <button class="ib" id="theme" aria-label="Toggle light or dark theme" title="Toggle theme">◐</button>
+   </div>
+  </header>
+  <main id="main">
+   <section class="pg on" id="p0"><div class="bento">
+    <div class="card t-post" id="post"></div><div class="sevs" id="sevs"></div><div class="card t-trend" id="trend"></div>
+    <div class="card t-feed">
+     <div class="tool"><h3 style="margin:0 12px 0 0">Live alert feed</h3><input type="search" id="q" placeholder="Search alerts by keyword" aria-label="Search alerts"><select id="fs" aria-label="Severity"><option value="">All severities</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option></select><select id="fsrc" aria-label="Source"><option value="">All sources</option><option>Access.log</option><option>auth.log</option></select><select id="ft" aria-label="Time"><option value="999">Any time</option><option value="5">Last 5 min</option><option value="15">Last 15 min</option></select><span class="lab" id="cnt"></span></div>
+     <div id="nbox"></div><div class="fr h"><span>Time</span><span>Severity</span><span>Alert description</span><span>Source</span><span>Origin</span><span>Risk</span><span>Status</span></div><div class="fl" id="feed"></div>
+    </div>
+   </div></section>
+   <section class="pg" id="p1"><div class="tri"><aside class="card" id="srcp"></aside><div class="card"><div class="tool" style="justify-content:space-between"><h3 style="margin:0">Live log stream</h3><span class="lab"><span class="dot"></span> demo stream · PII masked</span></div><div class="ll" id="logs"></div></div><div class="card" id="insp"></div></div></section>
+   <section class="pg" id="p2"><div class="rep"><article class="card paper" id="paper"></article><aside id="side3"></aside></div></section>
+   <section class="pg" id="p3">
+    <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><h3 style="margin:0">Safety gates</h3><span class="lab" id="gsum"></span></div><div class="gates" id="gates"></div></div>
+    <div class="rw"><div class="card" id="launch"></div><div class="card"><h3>Temporary blocks</h3><div class="bk" id="blocks"></div></div></div>
+    <div class="card" style="margin-top:14px"><h3>Response history</h3><div class="tl" id="hist"></div></div>
+   </section>
+  </main>
+ </div>
+</div>
+<aside class="drawer" id="drawer" aria-label="Alert details"></aside>
+<div class="modal" id="modal"><div class="card"><h3>Confirm live action</h3><p id="mtxt"></p><div class="acts"><button class="btn dan" id="go">Confirm demo execution</button><button class="btn" id="no">Cancel</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script src="./src/data/demo-data.js" defer></script>
+<script src="./src/utils/helpers.js" defer></script>
+<script src="./src/components/navigation.js" defer></script>
+<script src="./src/pages/dashboard.js" defer></script>
+<script src="./src/pages/investigation.js" defer></script>
+<script src="./src/pages/root-cause.js" defer></script>
+<script src="./src/pages/response.js" defer></script>
+<script src="./src/app.js" defer></script>
+</body>
+</html>

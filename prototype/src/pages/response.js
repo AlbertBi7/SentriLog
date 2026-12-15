@@ -1,0 +1,18 @@
+/* page 4 */
+function gates(a){var hi=RK[a.sev]>=2;return[['Allowlist','Not a gateway, loopback or internal host',a.ip!='[IP_5]'],['Two-window confirmation','Both detection windows flagged this source',hi&&a.id!=2],['Debounce lock','No other action running for this source',!done[a.id]],['Rate limit','3 of 10 actions used this minute',true]]}
+function drawResp(){
+ var a=sel,G=gates(a),ok=G.every(function(g){return g[2]}),s=xs[a.id];
+ $('#gsum').textContent=G.filter(function(g){return g[2]}).length+' of 4 open · '+(ok?'execution available':'execution blocked');
+ $('#gates').innerHTML=G.map(function(g,i){return '<div class="gate '+(g[2]?'':'f')+'"><div class="ic">'+(g[2]?'✓':'✕')+'</div><b>'+(i+1)+'. '+g[0]+'</b><br><small>'+g[1]+'</small></div>'}).join('');
+ $('#launch').innerHTML='<h3>Proposed mitigation</h3><div class="sg" style="font-size:24px;margin-bottom:4px">Block '+tok(a.ip)+' for 30 minutes</div><p style="color:var(--mu);margin:0">'+tok(a.msg)+' '+sevB(a.sev)+'</p><div class="lab" style="margin-top:16px">Mode</div><div class="seg" id="m2" style="margin:6px 0 4px"><button data-d="1">Dry-run</button><button data-d="0" title="Prototype only: real firewall integration is not connected">Live (demo)</button></div><p style="color:var(--mu);font-size:13px;margin:4px 0 0">'+(dry?'Simulation only. No firewall rule is changed.':'A confirm step is required. The rule auto-expires after 30 minutes.')+'</p><div class="xst '+(s?s[0]:'')+'">'+(s?({Simulated:'◌ Simulated',Executed:'✓ Executed',Failed:'✕ Failed'})[s[0]]+' · '+s[1]:'Status: '+(ok?'ready, waiting for you':'blocked by a failed safety gate'))+'</div><button class="btn '+(dry?'pri':'dan')+'" id="ex" style="width:100%;padding:13px;font-size:15px" '+(ok?'':'disabled')+'>'+(dry?'Run dry-run simulation':'Execute mitigation')+'</button>';
+ document.querySelectorAll('#m2 button').forEach(function(b){var on=(+b.dataset.d==1)==dry;b.className=on?'on'+(b.dataset.d==0?' live':''):'';b.onclick=function(){dry=b.dataset.d==1;render()}});
+ $('#ex').onclick=function(){if(dry)run('Simulated');else{$('#mtxt').textContent='This prototype will simulate a mitigation for '+a.ip+'. No real firewall rule will be changed.';$('#modal').classList.add('on')}};
+ drawBH();
+}
+function drawBH(){
+ var c=2*Math.PI*30;$('#blocks').innerHTML=blocks.map(function(b){return '<div class="bc"><svg viewBox="0 0 76 76" width="76"><circle cx="38" cy="38" r="30" fill="none" stroke="var(--line)" stroke-width="6"/><circle cx="38" cy="38" r="30" fill="none" stroke="var(--ac)" stroke-width="6" stroke-linecap="round" stroke-dasharray="'+c*Math.min(1,b.left/1800)+' '+c+'" transform="rotate(-90 38 38)"/><text x="38" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tx)">'+Math.floor(b.left/60)+':'+('0'+b.left%60).slice(-2)+'</text></svg><div>'+tok(b.ip)+'</div><small>'+b.why+'</small></div>'}).join('')||'<p style="color:var(--mu)">No active blocks.</p>';
+ $('#hist').innerHTML=hist.map(function(h){return '<div class="te" style="--c:var('+({Executed:'--ok',Simulated:'--ac',Failed:'--crit'})[h.r]+')"><b>'+h.r+'</b> <span style="color:var(--mu)">'+h.t+'</span><div>'+tok(h.a)+'</div></div>'}).join('');
+}
+function run(r){var a=sel,t=new Date().toTimeString().slice(0,5),fail=false;if(fail)r='Failed';if(r=='Executed')r='Simulated';
+ xs[a.id]=[r,r=='Failed'?'the firewall rejected the rule, nothing was blocked':r=='Simulated'?'no firewall change made':'rule active for 30 min'];
+ if(r!='Failed')done[a.id]=1;hist.unshift({t:t,a:'Block '+a.ip+' for 30 min',r:r});if(r=='Executed')blocks.unshift({ip:a.ip,why:a.msg.slice(0,22),left:1800});toast(r+': '+a.ip);drawResp()}

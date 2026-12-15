@@ -1,0 +1,7 @@
+-r requirements.txt
+isotree
+scikit-learn
+drain3
+sentence-transformers
+chromadb
+ollama
